@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday Vanshika 💖</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Satisfy&family=Poppins:wght@300;400;600&family=Playfair+Display:wght@400;700&family=Cormorant+Garamond:wght@400;600;700&family=Cinzel:wght@400;700&display=swap');
+
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{background:#0a0a0a;font-family:'Poppins',sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+
+        #passwordScreen{position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,#0c0c1d,#1a0a2e,#0c0c1d);display:flex;justify-content:center;align-items:center;z-index:10000;flex-direction:column}
+        .pwd-stars{position:absolute;width:100%;height:100%;pointer-events:none;overflow:hidden}
+        .pwd-star{position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;animation:twinkle 3s infinite alternate}
+        @keyframes twinkle{0%{opacity:.1}100%{opacity:1}}
+        .pwd-box{text-align:center;padding:35px 25px;border-radius:25px;background:rgba(255,255,255,.05);backdrop-filter:blur(20px);border:1px solid rgba(255,107,157,.3);box-shadow:0 0 60px rgba(255,107,157,.1);animation:floatUp 1.5s ease-out;z-index:2;width:90%;max-width:400px}
+        @keyframes floatUp{from{opacity:0;transform:translateY(50px)}to{opacity:1;transform:translateY(0)}}
+        .pwd-box .lock{font-size:55px;margin-bottom:15px;animation:pulse 2s infinite}
+        .pwd-box h2{font-family:'Great Vibes',cursive;color:#ff6b9d;font-size:2.2em;margin-bottom:8px}
+        .pwd-box .hint{color:#b8b8d4;font-size:.9em;margin-bottom:20px;line-height:1.8}
+        .pwd-box .hint span{color:#ff6b9d;font-weight:600}
+        .pwd-box input{padding:14px 25px;border:2px solid rgba(255,107,157,.4);border-radius:50px;background:rgba(255,255,255,.08);color:#fff;font-size:1.1em;text-align:center;outline:none;width:100%;max-width:260px;font-family:'Poppins',sans-serif;transition:all .3s}
+        .pwd-box input:focus{border-color:#ff6b9d;box-shadow:0 0 25px rgba(255,107,157,.3)}
+        .pwd-box button{display:block;margin:18px auto 0;padding:12px 35px;border:none;border-radius:50px;background:linear-gradient(135deg,#ff6b9d,#c44569);color:#fff;font-size:1em;cursor:pointer;font-family:'Poppins',sans-serif}
+        .pwd-box button:active{transform:scale(.95)}
+        .error-msg{color:#ff4757;margin-top:12px;font-size:.85em;min-height:22px}
+
+        #mainContent{display:none}
+        .section{min-height:100vh;display:flex;justify-content:center;align-items:center;flex-direction:column;padding:40px 20px;position:relative;overflow:hidden}
+
+        @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+        @keyframes shimmer{0%{background-position:0% center}100%{background-position:200% center}}
+        @keyframes fadeInUp{from{opacity:0;transform:translateY(50px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+
+        .animate-on-scroll{opacity:0;transform:translateY(40px);transition:all 1s ease}
+        .animate-on-scroll.visible{opacity:1;transform:translateY(0)}
+
+        /* RED HEART TRANSITIONS */
+        .red-heart-transition{position:fixed;top:0;left:0;width:100%;height:100%;z-index:9999;display:flex;justify-content:center;align-items:center;flex-direction:column;background:radial-gradient(circle,rgba(30,0,0,.95),rgba(0,0,0,.98));opacity:0;pointer-events:none;transition:opacity .6s ease}
+        .red-heart-transition.show{opacity:1;pointer-events:all}
+        .rht-heart{font-size:120px;animation:redBeat 1s ease-in-out infinite}
+        @keyframes redBeat{0%,100%{transform:scale(1);filter:drop-shadow(0 0 15px #f00)}15%{transform:scale(1.2);filter:drop-shadow(0 0 35px #f00)}30%{transform:scale(1);filter:drop-shadow(0 0 15px #f00)}45%{transform:scale(1.12);filter:drop-shadow(0 0 25px #f00)}60%,100%{transform:scale(1);filter:drop-shadow(0 0 15px #f00)}}
+        .rht-text{color:#ff2244;font-family:'Great Vibes',cursive;font-size:1.8em;text-shadow:0 0 30px rgba(255,0,0,.5);margin-top:20px;animation:fadeInUp 1s ease forwards .3s;opacity:0}
+
+        /* CANVAS SECTIONS */
+        .sec-heart-canvas,.sec-heart-canvas-2{background:#000;position:relative;overflow:hidden;min-height:100vh}
+        .heart-canvas-el{position:absolute;top:0;left:0;width:100%;height:100%}
+        .canvas-overlay,.canvas-overlay-2{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;justify-content:center;align-items:center;flex-direction:column;z-index:10;pointer-events:none}
+        .cpt{text-align:center;opacity:0;transition:all 2s ease;transform:translateY(30px);position:absolute}
+        .cpt.active{opacity:1;transform:translateY(0)}
+        .cpt h2{font-family:'Great Vibes',cursive;font-size:2.8em;line-height:1.3;margin-bottom:10px;text-shadow:0 0 40px currentColor}
+        .cpt p{font-family:'Dancing Script',cursive;font-size:1.3em;opacity:.8}
+        .canvas-hint{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);color:rgba(255,60,60,.7);font-family:'Dancing Script',cursive;font-size:1.1em;animation:pulse 2s infinite;z-index:20;pointer-events:none}
+
+        /* COUNTDOWN */
+        .sec-countdown{background:linear-gradient(180deg,#0a0015,#120020,#0a0015)}
+        .cd-ig-wrap{text-align:center;max-width:380px;width:100%}
+        .ig-tag{display:inline-block;padding:6px 16px;border-radius:50px;font-size:.7em;letter-spacing:2px;text-transform:uppercase;margin-bottom:15px;font-family:'Poppins',sans-serif}
+        .cd-ig-tag{background:rgba(255,217,61,.1);color:#ffd93d;border:1px solid rgba(255,217,61,.2)}
+        .cd-ig-title{font-family:'Cinzel',serif;color:#ffd93d;font-size:1.8em;letter-spacing:3px;margin-bottom:5px;animation:glowPulse 3s ease-in-out infinite}
+        .cd-ig-subtitle{font-family:'Cormorant Garamond',serif;color:rgba(255,217,61,.6);font-size:1em;letter-spacing:5px;text-transform:uppercase;margin-bottom:25px}
+        .cd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:25px}
+        .cd-cell{background:rgba(255,217,61,.05);border:1px solid rgba(255,217,61,.15);border-radius:16px;padding:18px 8px;text-align:center;animation:borderGlow 3s ease-in-out infinite}
+        .cd-cell:nth-child(2){animation-delay:.5s}.cd-cell:nth-child(3){animation-delay:1s}.cd-cell:nth-child(4){animation-delay:1.5s}
+        .cd-val{font-family:'Cinzel',serif;font-size:2em;font-weight:700;color:#ffd93d}
+        .cd-lbl{font-family:'Poppins',sans-serif;color:rgba(255,217,61,.5);font-size:.6em;text-transform:uppercase;letter-spacing:1px;margin-top:5px}
+        .cd-ig-msg{color:#e8c8d8;font-family:'Cormorant Garamond',serif;font-size:1.2em;font-style:italic}
+        @keyframes glowPulse{0%,100%{text-shadow:0 0 10px currentColor,0 0 20px currentColor}50%{text-shadow:0 0 20px currentColor,0 0 40px currentColor,0 0 60px currentColor}}
+        @keyframes borderGlow{0%,100%{border-color:rgba(255,107,157,.3);box-shadow:0 0 15px rgba(255,107,157,.1)}50%{border-color:rgba(255,107,157,.8);box-shadow:0 0 30px rgba(255,107,157,.3)}}
+
+        /* GRAND */
+        .sec-grand{background:linear-gradient(180deg,#120020,#1a0030,#0d001a);position:relative}
+        .sec-grand::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(255,107,157,.08),transparent 50%),radial-gradient(circle at 70% 80%,rgba(162,155,254,.08),transparent 50%)}
+        .grand-ig-wrap{text-align:center;z-index:2;max-width:400px}
+        .grand-ig-line{width:40px;height:3px;background:linear-gradient(90deg,#ff6b9d,#ffd93d);margin:0 auto 20px;border-radius:3px}
+        .grand-ig-pre{font-family:'Cormorant Garamond',serif;color:rgba(255,255,255,.4);font-size:.9em;letter-spacing:6px;text-transform:uppercase;margin-bottom:10px}
+        .grand-ig-name{font-family:'Great Vibes',cursive;font-size:4em;background:linear-gradient(135deg,#ff6b9d,#ffd93d,#a29bfe,#ff6b9d);background-size:300% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 3s linear infinite;line-height:1.2}
+        .grand-ig-date{font-family:'Cinzel',serif;color:#ffd93d;font-size:1.1em;letter-spacing:6px;margin-top:15px;padding:8px 25px;border:1px solid rgba(255,217,61,.3);display:inline-block;border-radius:50px}
+        .grand-ig-sub{color:rgba(255,255,255,.5);font-family:'Cormorant Garamond',serif;font-size:1.2em;margin-top:20px;font-style:italic}
+        .grand-ig-emoji{font-size:60px;margin-top:20px;animation:float 3s ease-in-out infinite}
+
+        /* 3D HEART */
+        .sec-heart-3d{background:linear-gradient(180deg,#0d001a,#200030,#0d001a);perspective:1000px}
+        .heart-ig-wrap{text-align:center}
+        .heart-3d-container{width:220px;height:220px;position:relative;transform-style:preserve-3d;margin:0 auto;animation:heartRotate 6s ease-in-out infinite,float 3s ease-in-out infinite}
+        @keyframes heartRotate{0%,100%{transform:rotateY(0) rotateX(0)}25%{transform:rotateY(20deg) rotateX(5deg)}75%{transform:rotateY(-20deg) rotateX(-5deg)}}
+        .h-layer{position:absolute;width:100%;height:100%;display:flex;justify-content:center;align-items:center;font-size:150px;filter:drop-shadow(0 0 20px rgba(255,107,157,.8))}
+        .h-layer:nth-child(1){transform:translateZ(0)}.h-layer:nth-child(2){transform:translateZ(-10px);opacity:.6}.h-layer:nth-child(3){transform:translateZ(-20px);opacity:.3}
+        .heart-ig-name{font-family:'Cinzel',serif;color:#ff6b9d;font-size:1.8em;margin-top:30px;letter-spacing:3px;animation:glowPulse 3s ease-in-out infinite}
+        .heart-ig-sub{color:rgba(255,255,255,.4);font-family:'Cormorant Garamond',serif;font-size:1.1em;margin-top:8px;font-style:italic;letter-spacing:2px}
+
+        /* MEETING */
+        .sec-meeting{background:linear-gradient(180deg,#0a0015,#050510,#0a0015)}
+        .meet-ig-wrap{text-align:center;max-width:400px;width:100%}
+        .meet-ig-icon{font-size:35px;margin-bottom:10px}
+        .meet-ig-title{font-family:'Cinzel',serif;color:#a29bfe;font-size:1.6em;letter-spacing:4px}
+        .meet-ig-date{font-family:'Cormorant Garamond',serif;color:rgba(162,155,254,.5);font-size:.95em;letter-spacing:3px;margin:8px 0 25px}
+        .meet-ig-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:25px}
+        .meet-ig-cell{background:rgba(162,155,254,.05);border:1px solid rgba(162,155,254,.12);border-radius:18px;padding:20px 12px}
+        .meet-ig-num{font-family:'Cinzel',serif;font-size:1.6em;font-weight:700;color:#a29bfe}
+        .meet-ig-lbl{color:rgba(162,155,254,.4);font-size:.65em;text-transform:uppercase;letter-spacing:1.5px;margin-top:5px}
+        .meet-ig-msg{color:rgba(255,255,255,.6);font-family:'Cormorant Garamond',serif;font-size:1.15em;line-height:1.9;font-style:italic}
+        .meet-ig-msg em{color:#a29bfe;font-style:normal;font-weight:600}
+
+        /* STORY */
+        .sec-story{background:linear-gradient(180deg,#0a0a1a,#0f0a20,#0a0a1a)}
+        .story-ig-wrap{max-width:400px;width:100%}
+        .story-ig-card{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:24px;padding:35px 25px;position:relative}
+        .story-ig-accent{position:absolute;top:0;left:30px;width:3px;height:60px;background:linear-gradient(180deg,#ff6b9d,transparent);border-radius:3px}
+        .story-ig-date{font-family:'Cinzel',serif;color:#ffd93d;font-size:1.4em;letter-spacing:3px;margin-bottom:15px;text-align:center}
+        .story-ig-title{font-family:'Great Vibes',cursive;color:#ff6b9d;font-size:2.2em;text-align:center;margin-bottom:20px}
+        .story-ig-text{color:rgba(255,255,255,.6);font-family:'Cormorant Garamond',serif;font-size:1.2em;line-height:2;text-align:center}
+        .story-ig-text em{color:#ff6b9d;font-style:italic}
+        .story-ig-hearts{text-align:center;font-size:30px;margin:15px 0;animation:pulse 2s infinite}
+
+        /* WAVE */
+        .sec-wave{background:linear-gradient(180deg,#0d001a,#150025,#0d001a)}
+        .wave-ig-wrap{text-align:center;max-width:400px;width:100%}
+        .wave-ig-title{font-family:'Cinzel',serif;color:#ff6b9d;font-size:1.5em;letter-spacing:4px;margin-bottom:30px}
+        .wave-ig-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:25px}
+        .wave-ig-cell{background:rgba(255,107,157,.04);border:1px solid rgba(255,107,157,.1);border-radius:16px;padding:15px 8px;text-align:center;font-size:35px;animation:wave3d 2s ease-in-out infinite}
+        @keyframes wave3d{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-12px) scale(1.1)}}
+        .wave-ig-cell:nth-child(1){animation-delay:0s}.wave-ig-cell:nth-child(2){animation-delay:.15s}.wave-ig-cell:nth-child(3){animation-delay:.3s}.wave-ig-cell:nth-child(4){animation-delay:.45s}
+        .wave-ig-cell:nth-child(5){animation-delay:.6s}.wave-ig-cell:nth-child(6){animation-delay:.75s}.wave-ig-cell:nth-child(7){animation-delay:.9s}.wave-ig-cell:nth-child(8){animation-delay:1.05s}
+        .wave-ig-sub{font-family:'Cormorant Garamond',serif;color:rgba(255,255,255,.4);font-size:1.1em;font-style:italic}
+
+        /* BEAUTIFUL */
+        .sec-beautiful{background:linear-gradient(180deg,#0a0a05,#15150a,#0a0a05)}
+        .beautiful-ig-wrap{max-width:400px;width:100%}
+        .beautiful-ig-card{border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.06)}
+        .beautiful-ig-header{background:linear-gradient(135deg,rgba(255,217,61,.08),rgba(255,107,157,.08));padding:30px 25px;text-align:center}
+        .beautiful-ig-title{font-family:'Great Vibes',cursive;font-size:2.5em;background:linear-gradient(135deg,#ffd93d,#ff6b9d,#a29bfe);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 4s linear infinite}
+        .beautiful-ig-butterflies{margin:15px 0;position:relative;height:50px}
+        .beautiful-ig-bfly{position:absolute;font-size:25px;animation:bflyMove 8s ease-in-out infinite}
+        @keyframes bflyMove{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(60px,-20px) rotate(10deg)}50%{transform:translate(0,-30px) rotate(-5deg)}75%{transform:translate(-60px,-10px) rotate(10deg)}100%{transform:translate(0,0) rotate(0)}}
+        .beautiful-ig-bfly:nth-child(1){left:15%}.beautiful-ig-bfly:nth-child(2){left:45%;animation-delay:2s}.beautiful-ig-bfly:nth-child(3){left:75%;animation-delay:4s}
+        .beautiful-ig-body{padding:25px;background:rgba(0,0,0,.3)}
+        .beautiful-ig-text{color:rgba(255,255,255,.6);font-family:'Cormorant Garamond',serif;font-size:1.15em;line-height:2}
+        .beautiful-ig-text .hl{color:#ffd93d;font-weight:600}
+
+        /* PROMISES */
+        .sec-promises{background:linear-gradient(180deg,#050515,#0a0a20,#050515)}
+        .promises-ig-wrap{max-width:400px;width:100%}
+        .promises-ig-header{text-align:center;margin-bottom:25px}
+        .promises-ig-title{font-family:'Cinzel',serif;color:#a29bfe;font-size:1.6em;letter-spacing:3px;animation:glowPulse 3s ease-in-out infinite}
+        .promises-ig-list{list-style:none}
+        .promises-ig-item{display:flex;align-items:flex-start;gap:12px;padding:14px 18px;margin:6px 0;background:rgba(162,155,254,.04);border:1px solid rgba(162,155,254,.08);border-radius:14px;transition:all .3s}
+        .promises-ig-item:active{background:rgba(162,155,254,.12);transform:translateX(5px)}
+        .promises-ig-icon{font-size:1.2em;flex-shrink:0;margin-top:2px}
+        .promises-ig-text-item{color:rgba(255,255,255,.6);font-family:'Cormorant Garamond',serif;font-size:1.1em;line-height:1.6}
+
+        /* THINGS */
+        .sec-things{background:linear-gradient(180deg,#0d0015,#18002a,#0d0015)}
+        .things-ig-wrap{text-align:center;max-width:400px;width:100%}
+        .things-ig-title{font-family:'Great Vibes',cursive;color:#ff6b9d;font-size:2.2em;margin-bottom:25px}
+        .things-ig-cloud{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+        .things-ig-tag{padding:10px 18px;border-radius:50px;background:rgba(255,107,157,.06);border:1px solid rgba(255,107,157,.15);color:rgba(255,255,255,.7);font-family:'Cormorant Garamond',serif;font-size:1em;transition:all .3s;cursor:default}
+        .things-ig-tag:nth-child(odd){background:rgba(162,155,254,.06);border-color:rgba(162,155,254,.15)}
+        .things-ig-tag:active{transform:scale(1.1);background:rgba(255,107,157,.15)}
+
+        /* COMPARE */
+        .sec-compare{background:linear-gradient(180deg,#0a0a05,#0a0a15,#0a0a05)}
+        .compare-ig-wrap{max-width:380px;width:100%}
+        .compare-ig-card{border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.06)}
+        .compare-ig-before{padding:30px 25px;background:rgba(100,100,100,.05);text-align:center;border-bottom:1px solid rgba(255,255,255,.05)}
+        .compare-ig-after{padding:30px 25px;background:rgba(255,107,157,.03);text-align:center}
+        .compare-ig-label{font-family:'Cinzel',serif;font-size:1.4em;letter-spacing:3px;margin-bottom:15px}
+        .compare-ig-before .compare-ig-label{color:#666}.compare-ig-after .compare-ig-label{color:#ff6b9d}
+        .compare-ig-items{font-family:'Cormorant Garamond',serif;font-size:1.1em;line-height:2.2}
+        .compare-ig-before .compare-ig-items{color:#555}.compare-ig-after .compare-ig-items{color:rgba(255,255,255,.6)}
+        .compare-ig-arrow{text-align:center;padding:10px;background:rgba(255,107,157,.05);font-size:25px;animation:pulse 1.5s infinite}
+
+        /* CAKE */
+        .sec-cake{background:linear-gradient(180deg,#1a0510,#250818,#1a0510)}
+        .cake-ig-wrap{text-align:center;max-width:380px;width:100%}
+        .cake-ig-card{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:24px;padding:35px 25px}
+        .cake-ig-hint{color:#ffd93d;font-family:'Cormorant Garamond',serif;font-size:1.1em;margin-bottom:15px;animation:pulse 1.5s infinite;font-style:italic}
+        .cake-container{position:relative;display:inline-block;cursor:pointer;margin:10px 0}
+        .cake-emoji{font-size:110px;animation:cakeBounce 2s ease-in-out infinite;transition:all .5s}
+        @keyframes cakeBounce{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+        .candle-row{display:flex;justify-content:center;gap:15px;margin-bottom:5px}
+        .candle-flame{font-size:20px;animation:flicker .5s ease-in-out infinite alternate}
+        @keyframes flicker{0%{opacity:1;transform:scale(1) rotate(-5deg)}100%{opacity:.6;transform:scale(1.15) rotate(5deg)}}
+        .knife{position:absolute;font-size:45px;top:50%;right:-45px;transform:rotate(-45deg);transition:all .8s}
+        .cake-container.cut .knife{top:60%;right:30%;transform:rotate(0)}
+        .cake-container.cut .cake-emoji{animation:none;filter:brightness(1.3)}
+        .cake-ig-celeb{display:none;margin-top:15px}
+        .cake-ig-celeb.show{display:block;animation:fadeInUp 1s ease-out}
+        .cake-ig-celeb h2{font-family:'Great Vibes',cursive;color:#ff6b9d;font-size:2.5em}
+        .cake-ig-celeb p{font-family:'Cormorant Garamond',serif;color:#ffd93d;font-size:1.3em;margin-top:8px;font-style:italic}
+        .cake-ig-sparkle{font-size:25px;margin-top:10px;animation:pulse 1s infinite}
+
+        /* LETTER */
+        .sec-letter{background:linear-gradient(180deg,#0a0a05,#151508,#0a0a05)}
+        .letter-ig-wrap{max-width:400px;width:100%}
+        .letter-ig-card{background:rgba(255,255,255,.02);border:1px solid rgba(255,217,61,.1);border-radius:24px;padding:40px 25px;position:relative}
+        .letter-ig-seal{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:40px}
+        .letter-ig-title{font-family:'Great Vibes',cursive;color:#ffd93d;font-size:2.3em;text-align:center;margin-bottom:20px}
+        .letter-ig-body{color:rgba(255,255,255,.6);font-family:'Cormorant Garamond',serif;font-size:1.15em;line-height:2.2;text-align:left}
+        .letter-ig-body em{color:#ffd93d;font-style:italic}
+        .letter-ig-sign{text-align:right;margin-top:25px;font-family:'Great Vibes',cursive;color:#ff6b9d;font-size:1.6em}
+
+        /* FINALE */
+        .sec-finale{background:linear-gradient(180deg,#0d001a,#1a0030,#0d001a);position:relative}
+        .sec-finale::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,107,157,.06),transparent 60%)}
+        .finale-ig-wrap{text-align:center;z-index:2;max-width:400px}
+        .finale-ig-crown{font-size:50px;margin-bottom:10px;animation:float 3s ease-in-out infinite}
+        .finale-ig-name{font-family:'Cinzel',serif;font-size:2em;background:linear-gradient(135deg,#ff6b9d,#ffd93d,#a29bfe,#ff6b9d);background-size:300% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 3s linear infinite;letter-spacing:4px}
+        .finale-ig-hearts{font-size:40px;margin:15px 0;animation:pulse 1.5s infinite}
+        .finale-ig-wish{font-family:'Great Vibes',cursive;color:#ff6b9d;font-size:1.8em;margin:10px 0}
+        .finale-ig-msg{color:rgba(162,155,254,.7);font-family:'Cormorant Garamond',serif;font-size:1.1em;font-style:italic}
+        .finale-ig-date{color:#ffd93d;font-family:'Cinzel',serif;font-size:.9em;letter-spacing:5px;margin-top:15px;padding:8px 25px;border:1px solid rgba(255,217,61,.2);display:inline-block;border-radius:50px}
+        .finale-ig-emojis{margin-top:20px;font-size:25px;animation:pulse 1s infinite}
+
+        .scroll-hint{text-align:center;padding:30px 20px 50px;background:#0a0a0a}
+        .scroll-hint p{color:#ff6b9d;font-family:'Dancing Script',cursive;font-size:1.4em;animation:pulse 2s infinite}
+
+        .float-hearts{position:fixed;width:100%;height:100%;pointer-events:none;z-index:1;top:0;left:0}
+        .fh{position:absolute;bottom:-50px;font-size:18px;opacity:.2;animation:floatH linear infinite}
+        @keyframes floatH{0%{transform:translateY(0) rotate(0) translateX(0);opacity:0}10%{opacity:.2}90%{opacity:.2}100%{transform:translateY(-100vh) rotate(360deg) translateX(80px);opacity:0}}
+        .confetti{position:fixed;top:-20px;z-index:100;pointer-events:none;animation:confettiDrop linear forwards}
+        @keyframes confettiDrop{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+        .petal{position:fixed;pointer-events:none;z-index:5;opacity:.4;animation:petalDrop linear forwards}
+        @keyframes petalDrop{0%{transform:translateY(-10vh) rotate(0) translateX(0);opacity:0}10%{opacity:.4}100%{transform:translateY(110vh) rotate(720deg) translateX(150px);opacity:0}}
+    </style>
+</head>
+<body>
+
+<div class="red-heart-transition" id="rht1"><div class="rht-heart">❤️</div><div class="rht-text">My heart beats for you...</div></div>
+<div class="red-heart-transition" id="rht2"><div class="rht-heart">❤️</div><div class="rht-text">Forever & Always...</div></div>
+
+<div id="passwordScreen">
+    <div class="pwd-stars" id="pwdStars"></div>
+    <div class="pwd-box">
+        <div class="lock">🔐</div>
+        <h2>A Special Secret</h2>
+        <p class="hint">💡 Hint: <span>The day we first met!</span><br><small style="color:#777;font-size:.82em">(DDMMYYYY format mein enter karo 😉)</small></p>
+        <input type="tel" id="pwdInput" placeholder="Enter the date..." maxlength="8" inputmode="numeric"/>
+        <button onclick="checkPwd()">Unlock My Heart 💖</button>
+        <p class="error-msg" id="errMsg"></p>
+    </div>
+</div>
+
+<div id="mainContent">
+    <div class="float-hearts" id="floatHearts"></div>
+
+    <section class="section sec-heart-canvas" id="sec1">
+        <canvas class="heart-canvas-el" id="hc1"></canvas>
+        <div class="canvas-overlay">
+            <div class="cpt active" id="cp1"><h2 style="color:#ff0033">❤️ My Heart Beats For You ❤️</h2><p style="color:#ff8899">Every particle of my being loves you...</p></div>
+            <div class="cpt" id="cp2"><h2 style="color:#ff1a1a">❤️ You Are My Everything ❤️</h2><p style="color:#ff8080">My love for you is infinite...</p></div>
+            <div class="cpt" id="cp3"><h2 style="color:#cc0033">❤️ Written In Blood Red ❤️</h2><p style="color:#ff6666">Our love story is eternal...</p></div>
+            <div class="cpt" id="cp4"><h2 style="background:linear-gradient(135deg,#ff0033,#ff3366,#cc0000);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 3s linear infinite;font-size:3.5em">Happy Birthday<br>Vanshika! 🎉</h2><p style="color:#ff3333;font-size:1.6em">The universe celebrates YOU! 👑</p></div>
+        </div>
+        <div class="canvas-hint" id="ch1">✨ Watch the magic ✨</div>
+    </section>
+
+    <section class="section sec-heart-canvas-2" id="sec2">
+        <canvas class="heart-canvas-el" id="hc2"></canvas>
+        <div class="canvas-overlay-2">
+            <div class="cpt active" id="c2p1"><h2 style="color:#ff0000">❤️ I Love You Vanshika ❤️</h2><p style="color:#ff6666">You are the rhythm of my heartbeat...</p></div>
+            <div class="cpt" id="c2p2"><h2 style="color:#cc0000">❤️ You Complete Me ❤️</h2><p style="color:#ff4444">Without you I'm nothing...</p></div>
+            <div class="cpt" id="c2p3"><h2 style="color:#ff1a1a">❤️ My Soulmate ❤️</h2><p style="color:#ff8080">Every heartbeat spells your name...</p></div>
+            <div class="cpt" id="c2p4"><h2 style="background:linear-gradient(135deg,#ff0000,#ff3333,#cc0000);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 3s linear infinite;font-size:3.5em">Forever Yours<br>Vanshika! ❤️</h2><p style="color:#ff0033;font-size:1.6em">My heart belongs to you! 💍</p></div>
+        </div>
+        <div class="canvas-hint" id="ch2">❤️ Feel the heartbeat ❤️</div>
+    </section>
+
+    <section class="section sec-countdown">
+        <div class="cd-ig-wrap animate-on-scroll">
+            <div class="ig-tag cd-ig-tag">⏳ COUNTING DOWN</div>
+            <div class="cd-ig-title">BIRTHDAY COUNTDOWN</div>
+            <div class="cd-ig-subtitle">for vanshika</div>
+            <div class="cd-grid">
+                <div class="cd-cell"><div class="cd-val" id="cdD">--</div><div class="cd-lbl">Days</div></div>
+                <div class="cd-cell"><div class="cd-val" id="cdH">--</div><div class="cd-lbl">Hours</div></div>
+                <div class="cd-cell"><div class="cd-val" id="cdM">--</div><div class="cd-lbl">Mins</div></div>
+                <div class="cd-cell"><div class="cd-val" id="cdS">--</div><div class="cd-lbl">Secs</div></div>
+            </div>
+            <div class="cd-ig-msg" id="cdMsg">Counting every second till your special day 💖</div>
+        </div>
+    </section>
+
+    <section class="section sec-grand">
+        <div class="grand-ig-wrap animate-on-scroll">
+            <div class="grand-ig-line"></div>
+            <div class="grand-ig-pre">happy birthday</div>
+            <div class="grand-ig-name">Vanshika</div>
+            <div class="grand-ig-date">29 · JUNE</div>
+            <div class="grand-ig-sub">To the most beautiful soul in my life</div>
+            <div class="grand-ig-emoji">🎂</div>
+        </div>
+    </section>
+
+    <section class="section sec-heart-3d">
+        <div class="heart-ig-wrap animate-on-scroll">
+            <div class="heart-3d-container">
+                <div class="h-layer">❤️</div><div class="h-layer">❤️</div><div class="h-layer">❤️</div>
+            </div>
+            <div class="heart-ig-name">VANSHIKA</div>
+            <div class="heart-ig-sub">my heart beats only for you</div>
+        </div>
+    </section>
+
+    <section class="section sec-meeting">
+        <div class="meet-ig-wrap animate-on-scroll">
+            <div class="meet-ig-icon">∞</div>
+            <div class="meet-ig-title">SINCE WE MET</div>
+            <div class="meet-ig-date">2nd February 2026</div>
+            <div class="meet-ig-grid">
+                <div class="meet-ig-cell"><div class="meet-ig-num" id="mD">--</div><div class="meet-ig-lbl">Days Together</div></div>
+                <div class="meet-ig-cell"><div class="meet-ig-num" id="mH">--</div><div class="meet-ig-lbl">Hours</div></div>
+                <div class="meet-ig-cell"><div class="meet-ig-num" id="mM">--</div><div class="meet-ig-lbl">Minutes</div></div>
+                <div class="meet-ig-cell"><div class="meet-ig-num" id="mS">--</div><div class="meet-ig-lbl">Seconds</div></div>
+            </div>
+            <p class="meet-ig-msg">Every single <em>second</em> since that day has been a <em>blessing</em>. You turned ordinary moments into <em>magical memories</em> 💫</p>
+        </div>
+    </section>
+
+    <section class="section sec-story">
+        <div class="story-ig-wrap animate-on-scroll">
+            <div class="story-ig-card">
+                <div class="story-ig-accent"></div>
+                <div class="story-ig-date">02 · 02 · 2026</div>
+                <div class="story-ig-title">The Day Everything Changed</div>
+                <div class="story-ig-hearts">💞</div>
+                <p class="story-ig-text">That day when I first met you, I didn't know that <em>my life was about to become the most beautiful story</em> ever written. You walked into my world and suddenly everything made sense. Every moment since then has been a <em>blessing</em> I never want to end. 💫</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section sec-wave">
+        <div class="wave-ig-wrap animate-on-scroll">
+            <div class="wave-ig-title">MY HEART WAVES FOR YOU</div>
+            <div class="wave-ig-grid">
+                <div class="wave-ig-cell">💖</div><div class="wave-ig-cell">💗</div><div class="wave-ig-cell">💓</div><div class="wave-ig-cell">💝</div>
+                <div class="wave-ig-cell">💕</div><div class="wave-ig-cell">💞</div><div class="wave-ig-cell">💘</div><div class="wave-ig-cell">❤️</div>
+            </div>
+            <div class="wave-ig-sub">every beat whispers your name ✨</div>
+        </div>
+    </section>
+
+    <section class="section sec-beautiful">
+        <div class="beautiful-ig-wrap animate-on-scroll">
+            <div class="beautiful-ig-card">
+                <div class="beautiful-ig-header">
+                    <div class="beautiful-ig-title">You Made Life Beautiful</div>
+                    <div class="beautiful-ig-butterflies"><div class="beautiful-ig-bfly">🦋</div><div class="beautiful-ig-bfly">🦋</div><div class="beautiful-ig-bfly">🦋</div></div>
+                </div>
+                <div class="beautiful-ig-body">
+                    <p class="beautiful-ig-text">Before you, my life was like an <span class="hl">incomplete painting</span>. You came and added all the <span class="hl">colors of happiness</span>. You made everything so easy, so peaceful, so magical. 🌺<br><br>You are the <span class="hl">sunshine</span> on my cloudy days, the <span class="hl">smile</span> behind my every laugh, and the <span class="hl">reason</span> I believe in beautiful things. 💐</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section sec-promises">
+        <div class="promises-ig-wrap animate-on-scroll">
+            <div class="promises-ig-header">
+                <div class="ig-tag" style="background:rgba(162,155,254,.1);color:#a29bfe;border:1px solid rgba(162,155,254,.2)">🤞 FOREVER</div>
+                <div class="promises-ig-title">MY PROMISES</div>
+            </div>
+            <ul class="promises-ig-list">
+                <li class="promises-ig-item"><span class="promises-ig-icon">🌟</span><span class="promises-ig-text-item">I promise to always make you smile, even on your worst days</span></li>
+                <li class="promises-ig-item"><span class="promises-ig-icon">🛡️</span><span class="promises-ig-text-item">I promise to stand by your side through every storm</span></li>
+                <li class="promises-ig-item"><span class="promises-ig-icon">💪</span><span class="promises-ig-text-item">I promise to never let you feel alone or unloved</span></li>
+                <li class="promises-ig-item"><span class="promises-ig-icon">🌙</span><span class="promises-ig-text-item">I promise to be your peace when the world gets loud</span></li>
+                <li class="promises-ig-item"><span class="promises-ig-icon">🎭</span><span class="promises-ig-text-item">I promise to celebrate every small moment with you</span></li>
+                <li class="promises-ig-item"><span class="promises-ig-icon">♾️</span><span class="promises-ig-text-item">I promise to love you more with every passing day</span></li>
+                <li class="promises-ig-item"><span class="promises-ig-icon">🏠</span><span class="promises-ig-text-item">I promise to make every birthday more special</span></li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section sec-things">
+        <div class="things-ig-wrap animate-on-scroll">
+            <div class="things-ig-title">Things I Adore About You 💝</div>
+            <div class="things-ig-cloud">
+                <span class="things-ig-tag">🌸 Your beautiful smile</span><span class="things-ig-tag">✨ Your kind heart</span>
+                <span class="things-ig-tag">💫 Your caring nature</span><span class="things-ig-tag">🌺 Your cute laugh</span>
+                <span class="things-ig-tag">🦋 Your strength</span><span class="things-ig-tag">🌙 Your sweet voice</span>
+                <span class="things-ig-tag">💖 Your innocence</span><span class="things-ig-tag">🌟 Your patience</span>
+                <span class="things-ig-tag">🎀 Everything about you</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section sec-compare">
+        <div class="compare-ig-wrap animate-on-scroll">
+            <div class="compare-ig-card">
+                <div class="compare-ig-before"><div class="compare-ig-label">BEFORE YOU</div><div class="compare-ig-items">😶 Boring days<br>🌧️ No excitement<br>😔 Incomplete life<br>🖤 Just existing</div></div>
+                <div class="compare-ig-arrow">💕</div>
+                <div class="compare-ig-after"><div class="compare-ig-label">AFTER YOU</div><div class="compare-ig-items">😊 Every day is special<br>🌈 Life full of colors<br>💖 Complete & beautiful<br>✨ Actually living & loving</div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section sec-cake">
+        <div class="cake-ig-wrap animate-on-scroll">
+            <div class="cake-ig-card">
+                <div class="ig-tag" style="background:rgba(255,217,61,.1);color:#ffd93d;border:1px solid rgba(255,217,61,.2)">🎂 INTERACTIVE</div>
+                <div class="cake-ig-hint" id="cakeTapText">tap the cake to cut it ✨</div>
+                <div class="cake-container" id="cakeBox" onclick="cutCake()">
+                    <div class="candle-row"><span class="candle-flame" id="f1">🔥</span><span class="candle-flame" id="f2">🔥</span><span class="candle-flame" id="f3">🔥</span></div>
+                    <div class="cake-emoji" id="cakeEmoji">🎂</div>
+                    <div class="knife" id="knife">🔪</div>
+                </div>
+                <div class="cake-ig-celeb" id="cakeCeleb">
+                    <h2>Happy Birthday! 🎉</h2><p>Make a wish, Vanshika!</p>
+                    <div class="cake-ig-sparkle">🎊 🎉 ✨ 🥳 🎊</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section sec-letter">
+        <div class="letter-ig-wrap animate-on-scroll">
+            <div class="letter-ig-card">
+                <div class="letter-ig-seal">💌</div>
+                <div class="letter-ig-title">Dear Vanshika...</div>
+                <p class="letter-ig-body">On this special day, I just want you to know how much you mean to me. Since 2nd February 2026, every moment has been magical. 💫<br><br>You didn't just enter my life — you <em>became</em> my life. You made everything easy, everything beautiful, everything worth it. I don't have the perfect words, but I have a heart full of love that beats only for you. 💕<br><br>You are my Phankudi, my happiness, my everything. Happy Birthday, my beautiful Vanshika! May this year bring you everything your heart desires. 🌟</p>
+                <div class="letter-ig-sign">Forever Yours ❤️</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section sec-finale">
+        <div class="finale-ig-wrap animate-on-scroll">
+            <div class="finale-ig-crown">👑</div>
+            <div class="finale-ig-name">VANSHIKA PHANKUDI</div>
+            <div class="finale-ig-hearts">💖💝💖</div>
+            <div class="finale-ig-wish">Happy Birthday, Queen!</div>
+            <div class="finale-ig-msg">you make this world a more beautiful place</div>
+            <div class="finale-ig-date">29 · JUNE</div>
+            <div class="finale-ig-emojis">🎂🎉🎊🎁💐🌟🎈🎀</div>
+        </div>
+    </section>
+
+    <div class="scroll-hint">
+        <p>You are the best thing that ever happened to me 💖</p>
+        <p style="font-size:1em;color:#555;margin-top:15px;font-family:'Cormorant Garamond',serif;font-style:italic">Made with all my ❤️ for you, Vanshika</p>
+    </div>
+
+    <div id="scrollMore" style="position:fixed;bottom:15px;left:50%;transform:translateX(-50%);z-index:999;color:rgba(255,107,157,.7);font-family:'Cormorant Garamond',serif;font-size:.9em;text-align:center;background:rgba(0,0,0,.8);padding:8px 22px;border-radius:50px;backdrop-filter:blur(10px);border:1px solid rgba(255,107,157,.15);animation:pulse 2s infinite;pointer-events:none;letter-spacing:2px">⬇ scroll for more ⬇</div>
+</div>
+
+<script>
+// === PASSWORD STARS ===
+(function(){var c=document.getElementById('pwdStars');for(var i=0;i<80;i++){var s=document.createElement('div');s.className='pwd-star';s.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;animation-delay:'+Math.random()*3+'s;animation-duration:'+(2+Math.random()*3)+'s';c.appendChild(s)}})();
+
+function checkPwd(){
+    if(document.getElementById('pwdInput').value==='02022026'){
+        var ps=document.getElementById('passwordScreen');
+        ps.style.transition='all 1s ease';ps.style.opacity='0';ps.style.transform='scale(1.1)';
+        setTimeout(function(){
+            ps.style.display='none';
+            showRHT(1,function(){
+                document.getElementById('mainContent').style.display='block';
+                startApp();
+            });
+        },1000);
+    }else{
+        document.getElementById('errMsg').textContent='❌ Nahi yaar... soch jab pehli baar mile the! 💭';
+        var inp=document.getElementById('pwdInput');inp.style.borderColor='#ff4757';
+        setTimeout(function(){inp.style.borderColor='rgba(255,107,157,.4)'},2000);
+    }
+}
+document.getElementById('pwdInput').addEventListener('keypress',function(e){if(e.key==='Enter')checkPwd()});
+
+// === RED HEART TRANSITION ===
+function showRHT(n,cb){
+    var el=document.getElementById('rht'+n);
+    el.classList.add('show');
+    setTimeout(function(){
+        el.classList.remove('show');
+        setTimeout(function(){if(cb)cb()},600);
+    },2200);
+}
+
+// === OPTIMIZED HEART PARTICLE ENGINE ===
+// Uses offscreen pre-rendered heart, no shadowBlur per frame, visibility-based pause
+
+var isMobile=/android|iphone|ipad|ipod/i.test(navigator.userAgent);
+var PC=isMobile?250:400; // particle count per canvas
+
+// Pre-render heart shapes to offscreen canvases for zero-cost drawing
+var heartStamps=[];
+function buildHeartStamps(){
+    var sizes=[4,6,8,10,12,14];
+    var colors=['#ff0000','#ff1a1a','#ff3333','#cc0000','#e60000','#ff0033','#dd0000','#ff2222','#b30000','#ff4444','#aa0000','#990000'];
+    for(var ci=0;ci<colors.length;ci++){
+        for(var si=0;si<sizes.length;si++){
+            var sz=sizes[si];
+            var oc=document.createElement('canvas');
+            var g=sz+6; // glow padding
+            oc.width=sz+g*2;oc.height=sz+g*2;
+            var ox=oc.getContext('2d');
+            // glow layer
+            ox.globalAlpha=0.25;
+            ox.fillStyle=colors[ci];
+            ox.shadowColor=colors[ci];
+            ox.shadowBlur=g;
+            drawHeart(ox,g,g,sz);
+            ox.fill();
+            // solid layer
+            ox.globalAlpha=1;
+            ox.shadowBlur=0;
+            drawHeart(ox,g,g,sz);
+            ox.fill();
+            heartStamps.push({c:oc,color:ci,size:si,w:oc.width,h:oc.height,sz:sz});
+        }
+    }
+}
+
+function drawHeart(ctx,x,y,s){
+    ctx.beginPath();
+    ctx.moveTo(x,y+s*0.3);
+    ctx.bezierCurveTo(x,y,x-s/2,y,x-s/2,y+s*0.3);
+    ctx.bezierCurveTo(x-s/2,y+s*0.6,x,y+s*0.85,x,y+s);
+    ctx.bezierCurveTo(x,y+s*0.85,x+s/2,y+s*0.6,x+s/2,y+s*0.3);
+    ctx.bezierCurveTo(x+s/2,y,x,y,x,y+s*0.3);
+    ctx.closePath();
+}
+
+function getStamp(colorIdx,sizeIdx){
+    return heartStamps[colorIdx*6+sizeIdx];
+}
+
+function randCI(){return Math.floor(Math.random()*12)}
+function randSI(){return Math.floor(Math.random()*6)}
+
+// Heart math
+function heartXY(t,s,cx,cy){
+    var x=16*Math.pow(Math.sin(t),3);
+    var y=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
+    return[cx+x*s,cy+y*s];
+}
+
+// === CANVAS ENGINE (shared for both) ===
+function HeartEngine(canvasId,phaseIds,hintId){
+    this.canvas=document.getElementById(canvasId);
+    this.ctx=this.canvas.getContext('2d');
+    this.phaseIds=phaseIds;
+    this.hintId=hintId;
+    this.W=0;this.H=0;
+    this.parts=[];
+    this.phase=0;
+    this.running=false;
+    this.rafId=null;
+    this.timers=[];
+}
+
+HeartEngine.prototype.init=function(){
+    this.resize();
+    var self=this;
+    this._resizer=function(){self.resize()};
+    window.addEventListener('resize',this._resizer);
+    for(var i=0;i<PC;i++){
+        this.parts.push({
+            x:Math.random()*this.W,y:Math.random()*this.H,
+            tx:0,ty:0,ox:0,oy:0,
+            ci:randCI(),si:randSI(),
+            speed:0.008+Math.random()*0.016,
+            progress:0,
+            gp:Math.random()*Math.PI*2
+        });
+    }
+    this.setHeartTarget();
+    this.timers.push(setTimeout(function(){self.advance()},5000));
+    this.timers.push(setTimeout(function(){self.advance()},11000));
+    this.timers.push(setTimeout(function(){self.advance()},17000));
+};
+
+HeartEngine.prototype.resize=function(){
+    this.W=this.canvas.width=this.canvas.offsetWidth;
+    this.H=this.canvas.height=this.canvas.offsetHeight;
+};
+
+HeartEngine.prototype.setHeartTarget=function(){
+    var cx=this.W/2,cy=this.H/2-20,s=Math.min(this.W,this.H)/80;
+    for(var i=0;i<this.parts.length;i++){
+        var p=this.parts[i];
+        var t=(i/PC)*Math.PI*2;
+        var tg=heartXY(t,s,cx,cy);
+        var it=Math.random()*Math.PI*2;
+        var inn=heartXY(it,Math.random()*s,cx,cy);
+        p.tx=Math.random()>0.5?tg[0]:inn[0];
+        p.ty=Math.random()>0.5?tg[1]:inn[1];
+        p.ox=p.x;p.oy=p.y;p.progress=0;
+        p.speed=0.008+Math.random()*0.014;
+    }
+};
+
+HeartEngine.prototype.setExplode=function(){
+    var W=this.W,H=this.H;
+    for(var i=0;i<this.parts.length;i++){
+        var p=this.parts[i];
+        p.ox=p.x;p.oy=p.y;
+        var a=Math.random()*Math.PI*2;
+        var d=100+Math.random()*Math.max(W,H)*0.6;
+        p.tx=W/2+Math.cos(a)*d;p.ty=H/2+Math.sin(a)*d;
+        p.progress=0;p.speed=0.005+Math.random()*0.014;p.ci=randCI();
+    }
+};
+
+HeartEngine.prototype.setScatter=function(){
+    var W=this.W,H=this.H;
+    for(var i=0;i<this.parts.length;i++){
+        var p=this.parts[i];
+        p.ox=p.x;p.oy=p.y;
+        p.tx=Math.random()*W;p.ty=Math.random()*H;
+        p.progress=0;p.speed=0.005+Math.random()*0.01;p.si=Math.max(0,randSI()-1);
+    }
+};
+
+HeartEngine.prototype.setBigHeart=function(){
+    var cx=this.W/2,cy=this.H/2,s=Math.min(this.W,this.H)/65;
+    for(var i=0;i<this.parts.length;i++){
+        var p=this.parts[i];
+        p.ox=p.x;p.oy=p.y;
+        var t=(i/PC)*Math.PI*2;
+        var tg=heartXY(t,s*1.3,cx,cy);
+        var inn=heartXY(Math.random()*Math.PI*2,Math.random()*s*1.2,cx,cy);
+        p.tx=Math.random()>0.3?tg[0]:inn[0];
+        p.ty=Math.random()>0.3?tg[1]:inn[1];
+        p.progress=0;p.speed=0.008+Math.random()*0.018;
+        p.si=Math.min(5,randSI()+1);p.ci=randCI();
+    }
+};
+
+HeartEngine.prototype.advance=function(){
+    this.phase++;
+    var ids=this.phaseIds;
+    for(var i=0;i<ids.length;i++)document.getElementById(ids[i]).classList.remove('active');
+    var self=this;
+    if(this.phase===1){this.setExplode();setTimeout(function(){document.getElementById(ids[1]).classList.add('active')},1000);}
+    else if(this.phase===2){this.setScatter();setTimeout(function(){document.getElementById(ids[2]).classList.add('active')},1000);}
+    else if(this.phase===3){
+        this.setBigHeart();
+        setTimeout(function(){
+            document.getElementById(ids[3]).classList.add('active');
+            document.getElementById(self.hintId).style.display='none';
+            burstConfetti();
+        },1500);
+    }
+};
+
+HeartEngine.prototype.start=function(){
+    if(this.running)return;
+    this.running=true;
+    var self=this;
+    function loop(){
+        if(!self.running)return;
+        self.draw();
+        self.rafId=requestAnimationFrame(loop);
+    }
+    loop();
+};
+
+HeartEngine.prototype.stop=function(){
+    this.running=false;
+    if(this.rafId){cancelAnimationFrame(this.rafId);this.rafId=null;}
+};
+
+HeartEngine.prototype.draw=function(){
+    var ctx=this.ctx,W=this.W,H=this.H;
+    ctx.globalAlpha=0.2;
+    ctx.fillStyle='#000';
+    ctx.fillRect(0,0,W,H);
+    ctx.globalAlpha=1;
+
+    var t=Date.now()*0.001;
+    var beat=1+Math.sin(t*4)*0.025; // subtle global beat for canvas 2 feel
+
+    for(var i=0;i<this.parts.length;i++){
+        var p=this.parts[i];
+        if(p.progress<1){p.progress+=p.speed;if(p.progress>1)p.progress=1;}
+        var e=p.progress<0.5?2*p.progress*p.progress:1-Math.pow(-2*p.progress+2,2)/2;
+        var bx=p.ox+(p.tx-p.ox)*e;
+        var by=p.oy+(p.ty-p.oy)*e;
+
+        // apply beat from center
+        var dcx=bx-W/2,dcy=by-H/2;
+        p.x=W/2+dcx*beat;
+        p.y=H/2+dcy*beat;
+
+        var fx=Math.sin(t*1.5+p.gp)*2;
+        var fy=Math.cos(t*1.2+p.gp)*2;
+        var g=0.5+0.5*Math.sin(t*3+p.gp);
+        var a=0.7+0.3*g;
+
+        var stamp=getStamp(p.ci,p.si);
+        if(!stamp)continue;
+
+        ctx.globalAlpha=a;
+        ctx.drawImage(stamp.c,p.x+fx-stamp.w/2,p.y+fy-stamp.h/2);
+    }
+    ctx.globalAlpha=1;
+};
+
+HeartEngine.prototype.destroy=function(){
+    this.stop();
+    for(var i=0;i<this.timers.length;i++)clearTimeout(this.timers[i]);
+    window.removeEventListener('resize',this._resizer);
+};
+
+// === VISIBILITY-BASED ACTIVATION ===
+var eng1,eng2;
+
+function startApp(){
+    buildHeartStamps();
+
+    eng1=new HeartEngine('hc1',['cp1','cp2','cp3','cp4'],'ch1');
+    eng1.init();
+
+    eng2=new HeartEngine('hc2',['c2p1','c2p2','c2p3','c2p4'],'ch2');
+    eng2.init();
+
+    // Only run the canvas that's visible
+    var secObs=new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+            if(e.target.id==='sec1'){
+                if(e.isIntersecting)eng1.start();else eng1.stop();
+            }else if(e.target.id==='sec2'){
+                if(e.isIntersecting){
+                    eng2.start();
+                    if(!rht2Shown){rht2Shown=true;showRHT(2,null);}
+                }else{eng2.stop();}
+            }
+        });
+    },{threshold:0.05});
+    secObs.observe(document.getElementById('sec1'));
+    secObs.observe(document.getElementById('sec2'));
+
+    // Start first canvas immediately since it's visible
+    eng1.start();
+
+    startCD();startMC();startFH();startPT();setupSA();
+}
+
+var rht2Shown=false;
+
+// === COUNTDOWN ===
+function startCD(){
+    function u(){
+        var n=new Date(),b=new Date(n.getFullYear(),5,29);
+        if(n>b)b.setFullYear(b.getFullYear()+1);
+        if(n.getMonth()===5&&n.getDate()===29){
+            document.getElementById('cdD').textContent='🎉';
+            document.getElementById('cdH').textContent='🥳';
+            document.getElementById('cdM').textContent='🎂';
+            document.getElementById('cdS').textContent='💖';
+            document.getElementById('cdMsg').innerHTML='<b style="color:#ff6b9d">HAPPY BIRTHDAY VANSHIKA!</b> 🎂';return;
+        }
+        var d=b-n;
+        document.getElementById('cdD').textContent=Math.floor(d/864e5);
+        document.getElementById('cdH').textContent=Math.floor((d/36e5)%24);
+        document.getElementById('cdM').textContent=Math.floor((d/6e4)%60);
+        document.getElementById('cdS').textContent=Math.floor((d/1e3)%60);
+    }u();setInterval(u,1000);
+}
+
+// === MEETING COUNTER ===
+function startMC(){
+    var md=new Date(2026,1,2);
+    function u(){
+        var n=new Date(),d=n-md;
+        if(d<0){var a=Math.abs(d);
+            document.getElementById('mD').textContent=Math.floor(a/864e5);
+            document.getElementById('mH').textContent=Math.floor((a/36e5)%24);
+            document.getElementById('mM').textContent=Math.floor((a/6e4)%60);
+            document.getElementById('mS').textContent=Math.floor((a/1e3)%60);return;}
+        var ts=Math.floor(d/1e3);
+        document.getElementById('mD').textContent=Math.floor(ts/86400).toLocaleString();
+        document.getElementById('mH').textContent=Math.floor(ts/3600).toLocaleString();
+        document.getElementById('mM').textContent=Math.floor(ts/60).toLocaleString();
+        document.getElementById('mS').textContent=ts.toLocaleString();
+    }u();setInterval(u,1000);
+}
+
+// === CAKE ===
+var cakeCut=false;
+function cutCake(){
+    if(cakeCut)return;cakeCut=true;
+    document.getElementById('f1').textContent='💨';
+    document.getElementById('f2').textContent='💨';
+    document.getElementById('f3').textContent='💨';
+    setTimeout(function(){['f1','f2','f3'].forEach(function(id){document.getElementById(id).style.opacity='0'})},600);
+    setTimeout(function(){document.getElementById('cakeBox').classList.add('cut')},800);
+    setTimeout(function(){
+        document.getElementById('cakeTapText').style.display='none';
+        document.getElementById('knife').style.display='none';
+        document.getElementById('cakeEmoji').textContent='🍰';
+        document.getElementById('cakeEmoji').style.animation='none';
+        document.getElementById('cakeEmoji').style.transform='scale(1.1)';
+        document.getElementById('cakeCeleb').classList.add('show');
+        burstConfetti();
+    },1800);
+}
+
+// === CONFETTI ===
+function burstConfetti(){
+    var cols=['#ff0000','#ff3333','#cc0000','#ff6b9d','#ffd93d','#ff1a1a'];
+    var sh=['■','●','★','❤','♦'];
+    for(var i=0;i<20;i++){
+        (function(i){
+            setTimeout(function(){
+                var c=document.createElement('div');c.className='confetti';
+                c.textContent=sh[Math.floor(Math.random()*sh.length)];
+                c.style.left=Math.random()*100+'%';
+                c.style.color=cols[Math.floor(Math.random()*cols.length)];
+                c.style.fontSize=(8+Math.random()*12)+'px';
+                c.style.animationDuration=(2+Math.random()*3)+'s';
+                document.body.appendChild(c);
+                setTimeout(function(){c.remove()},5000);
+            },i*60);
+        })(i);
+    }
+}
+
+// === FLOATING HEARTS (throttled) ===
+function startFH(){
+    var items=['❤️','💕','❤️','💓','❤️','✨','💞'];
+    var cont=document.getElementById('floatHearts');
+    setInterval(function(){
+        if(cont.children.length>15)return; // cap DOM elements
+        var h=document.createElement('div');h.className='fh';
+        h.textContent=items[Math.floor(Math.random()*items.length)];
+        h.style.left=Math.random()*100+'%';
+        h.style.animationDuration=(8+Math.random()*6)+'s';
+        h.style.fontSize=(14+Math.random()*14)+'px';
+        cont.appendChild(h);setTimeout(function(){h.remove()},14000);
+    },2000);
+}
+
+// === PETALS (throttled) ===
+function startPT(){
+    var petals=['🌸','🌺','🌹','❤️'];
+    setInterval(function(){
+        if(document.querySelectorAll('.petal').length>10)return; // cap
+        var p=document.createElement('div');p.className='petal';
+        p.textContent=petals[Math.floor(Math.random()*petals.length)];
+        p.style.left=Math.random()*100+'%';
+        p.style.animationDuration=(8+Math.random()*6)+'s';
+        p.style.fontSize=(14+Math.random()*10)+'px';
+        document.body.appendChild(p);setTimeout(function(){p.remove()},14000);
+    },3000);
+}
+
+// === SCROLL ANIMATIONS ===
+function setupSA(){
+    var els=document.querySelectorAll('.animate-on-scroll');
+    var obs=new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+            if(e.isIntersecting){
+                e.target.classList.add('visible');
+                if(e.target.closest('.sec-grand')||e.target.closest('.sec-finale'))burstConfetti();
+            }
+        });
+    },{threshold:0.2});
+    els.forEach(function(el){obs.observe(el)});
+    window.addEventListener('scroll',function(){
+        var s=document.getElementById('scrollMore');
+        s.style.opacity=window.scrollY>window.innerHeight*10?'0':'1';
+    });
+}
+</script>
+</body>
+</html>
